@@ -1,0 +1,11 @@
+# Build outputs
+build/
+builddir/
+*.o
+*.out
+
+# Yocto
+build/
+tmp/
+sstate-cache/
+downloads/
