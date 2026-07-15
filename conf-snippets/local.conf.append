@@ -1,0 +1,16 @@
+# --- linkstat image content ---
+IMAGE_INSTALL:append = " linkstat"
+
+# --- Caching layer 3a: shared state cache ---
+# sstate stores the OUTPUT of every build task. If a recipe's inputs are
+# unchanged, Bitbake restores the finished output from sstate instead of
+# rebuilding it. This is why a second Yocto build is minutes, not hours.
+SSTATE_DIR ?= "${TOPDIR}/../sstate-cache"
+
+# --- Caching layer 3b: shared downloads ---
+# DL_DIR caches every fetched source tarball so you never re-download.
+DL_DIR ?= "${TOPDIR}/../downloads"
+
+# --- Caching layer 3c: ccache inside Yocto ---
+# Applies object-level compile caching to the packages Yocto compiles.
+INHERIT += "ccache"

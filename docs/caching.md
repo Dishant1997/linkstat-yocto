@@ -18,4 +18,20 @@ Verified: `touch linkstat.cpp && ninja -C builddir` recompiles only
 `linkstat.cpp` and relinks — no other targets touched, because there are no
 other targets to touch (yet).
 
-## 3. Yocto sstate-cache + DL_DIR  (added in Phase 7)
+## 3. Yocto sstate-cache + DL_DIR + ccache
+
+Yocto caches at three levels, each avoiding different repeated work:
+
+- **sstate-cache (shared state):** caches the OUTPUT of each build task
+  (compile, package, etc.). Unchanged recipes are restored, not rebuilt.
+  This is the single biggest reason incremental Yocto builds are fast, and
+  it is what makes distributed/shared build infrastructure possible: point
+  many builders at a shared SSTATE_DIR and they reuse each other's work.
+- **DL_DIR (downloads):** caches fetched source archives across builds.
+- **ccache:** object-level compile caching, same mechanism as Phase 4 but
+  applied across the whole distro build.
+
+Layered together: DL_DIR avoids re-fetching, sstate avoids re-running whole
+tasks, ccache avoids re-compiling individual files when a task does run.
+
+Config: see `conf-snippets/local.conf.append`, pasted into `build/conf/local.conf`.
