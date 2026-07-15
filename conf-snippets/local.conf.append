@@ -14,3 +14,14 @@ DL_DIR ?= "${TOPDIR}/../downloads"
 # --- Caching layer 3c: ccache inside Yocto ---
 # Applies object-level compile caching to the packages Yocto compiles.
 INHERIT += "ccache"
+
+# --- Reproducible builds ---
+# Yocto sets SOURCE_DATE_EPOCH and normalizes paths/timestamps so the same
+# input produces a bit-for-bit identical output. Reproducibility is a
+# supply-chain integrity property (you can prove a binary came from known source).
+BUILD_REPRODUCIBLE_BINARIES = "1"
+INHERIT += "reproducible_build"
+
+# --- Packaging format ---
+# Yocto can output ipk (default), deb, or rpm packages. Switch to rpm:
+PACKAGE_CLASSES ?= "package_rpm"
